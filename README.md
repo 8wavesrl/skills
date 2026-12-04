@@ -16,6 +16,7 @@ Read-only, one declared round, and every finding verified against the files befo
 | [`changelog`](skills/changelog/SKILL.md) | User-facing release notes, one file per version, folded into the pending version until it ships |
 | [`agent-config-audit`](skills/agent-config-audit/SKILL.md) | Audit what the agents load (context files, skills and their lock, MCP servers, hooks, memory), measure real usage and propose what to fix, prune or hand over to lint and hooks |
 | [`de-slopify`](skills/de-slopify/SKILL.md) | Find the tells that make a UI look AI-generated and replace them with precise, element-by-element fixes drawn from the project's design system, never from a house taste |
+| [`colleague-messages`](skills/colleague-messages/SKILL.md) | Messages between the agent sessions of two colleagues through Eight Wave Agent Studio, delivered only after the recipient accepts them: set up the MCP tools and the macOS receiver for T3 Code, send and reply, check and remove it |
 
 ## Install
 

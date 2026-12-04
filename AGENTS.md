@@ -10,6 +10,11 @@ what you write there is read by agents you will never see, so it has to stand on
   says what the skill does and when to use it, trigger phrases included.
 - Bundled scripts in `skills/<name>/scripts/`, invoked from the skill as
   `python3 <this skill's directory>/scripts/<script>.py`: read-only, standard library only.
+- One exception, `colleague-messages`, whose job is to install something. Its `receiver.py`
+  writes in the user's home only (a LaunchAgent, a copy of the receiver, its log),
+  and its `sessionDropReceiver.mjs` is a byte-identical copy of
+  `apps/backend/scripts/sessionDropReceiver.mjs` in the Agent Studio monorepo, taken from the
+  release it targets (0.130.0). When that file changes in a release, copy it again.
 - Templates and references next to the skill that uses them.
 
 ## Conventions
