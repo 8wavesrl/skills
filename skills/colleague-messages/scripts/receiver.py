@@ -44,10 +44,9 @@ SERVICE = f'{DOMAIN}/{LABEL}'
 START_WAIT_SECONDS = 10
 # How long install watches the first check for an error (a wrong key, the feature off).
 FIRST_POLL_SECONDS = 5
-# Agent Studio's API keys allow 1000 requests and reset the count only after an hour with none,
-# so a receiver that never pauses runs out after 1000 checks. Every 45 seconds that is about
-# twelve hours, a working day; a Mac asleep for the night resets it. Above 60 seconds a colleague
-# would see the receiver offline between two checks.
+# Agent Studio's API keys allow 1000 requests per clock hour, shared by whatever uses the key:
+# every 45 seconds the receiver takes 80 of them. Above 60 seconds a colleague would see the
+# receiver offline between two checks.
 DEFAULT_POLL_SECONDS = 45
 MAX_POLL_SECONDS = 55
 LOG_LINES = 15
