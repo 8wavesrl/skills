@@ -163,13 +163,20 @@ const senderLabel = (drop) =>
 
 const textFile = (drop) => path.join(TEXT_DIR, `${drop.id}.txt`)
 
-/** Asks Accept, Decline or Read all; answers 'accept', 'decline' or 'later'. */
+/**
+ * Asks Accept, Decline or Read all; answers 'accept', 'decline' or 'later'.
+ * The dialog says what accepting authorizes, the same as the delivery header
+ * (`deliveryText`): a reply to the sender without asking, except when the drop
+ * is itself a reply.
+ */
 const askDecision = async (drop) => {
     const header = [
         `Da: ${senderLabel(drop)}`,
         drop.fromSession ? `Sessione: ${oneLine(drop.fromSession)}` : undefined,
         `Testo ${originLabel(drop)}, inviato il ${formatTime(drop.createdAt)}`,
-        drop.replyTo ? 'Risponde a un tuo messaggio.' : undefined,
+        drop.replyTo
+            ? 'Risponde a un tuo messaggio.'
+            : 'Se accetti, autorizzi la sessione che scegli a rispondere al mittente senza chiedertelo.',
     ]
         .filter(Boolean)
         .join('\n')
