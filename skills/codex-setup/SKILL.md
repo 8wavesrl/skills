@@ -1,12 +1,17 @@
 ---
 name: codex-setup
-description: Install, authenticate and smoke-test the OpenAI Codex CLI so it can serve as a read-only second opinion. Use when codex is missing (command not found), on a new machine or project, or when the user asks to install, set up or initialize Codex.
+description: Install, authenticate and test the optional OpenAI Codex CLI for read-only reviews. Use when the user explicitly wants the standalone CLI ("installa Codex", "configura la CLI di Codex") or chooses it as a fallback. A GPT review or a missing codex command alone does not require setup.
 ---
 
 # Codex setup
 
-Goal: a working `codex` binary, authenticated, proven with one read-only call. Codex here is a
-reviewer, not a second author: nothing in this setup grants it write access.
+If the goal is just a GPT second opinion, check Claude Code's `/model` or the gateway catalog
+in the `thinking-partner` skill first. When a suitable GPT model is available there, stop
+setup and follow `thinking-partner` for approval and review through Claude Code. No Codex
+binary, login or smoke test is needed.
+
+Proceed below only if the user requested the CLI itself or chose it as a fallback. A missing
+command is not permission to install software.
 
 ## 1. Check what is already there
 
@@ -14,7 +19,8 @@ reviewer, not a second author: nothing in this setup grants it write access.
 codex --version && codex login status
 ```
 
-If both succeed, skip to the smoke test. `codex doctor` diagnoses a broken install.
+If both succeed, skip to the smoke test. If only login is missing, skip to step 3.
+`codex doctor` diagnoses a broken install.
 
 ## 2. Install
 
@@ -36,6 +42,8 @@ Two options, pick with the user (it is their account and their quota):
 Verify with `codex login status`. Never ask the user to paste the key into the conversation.
 
 ## 4. Smoke test, read-only
+
+This spends CLI quota. Get the user's go-ahead before running it.
 
 ```bash
 codex exec -s read-only --ephemeral --skip-git-repo-check "Reply with exactly: OK" </dev/null
